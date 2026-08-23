@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEARLESS ME — Wood Art · Bakery · Tech · Women's Collection</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0c;
+    --bone:#f4f2ec;
+    --blood:#ff3b1f;
+    --wood:#c97b3d;
+    --wood-dark:#3a2416;
+    --bake:#f6c15b;
+    --bake-dark:#4a2c14;
+    --tech:#39ff9c;
+    --tech-dark:#08110d;
+    --rose:#f2b8c6;
+    --rose-dark:#2a1418;
+    --steel:#5b5b5f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'DM Sans', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    line-height:0.92;
+  }
+  .mono{ font-family:'Space Mono', monospace; }
+  a{color:inherit; text-decoration:none;}
+  ::selection{ background:var(--blood); color:var(--ink); }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 5vw;
+    background:linear-gradient(to bottom, rgba(11,11,12,0.9), transparent);
+  }
+  .nav-logo{ display:flex; align-items:center; }
+  .nav-logo img{
+    display:block;
+    width:140px;
+    height:64px;
+    object-fit:contain;
+    filter:grayscale(1) contrast(1.15);
+    border-radius:8px;
+    mix-blend-mode:screen;
+  }
+  .nav-links{ display:flex; gap:32px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;}
+  .nav-links a{ opacity:0.75; transition:opacity .2s; border-bottom:1px solid transparent;}
+  .nav-links a:hover{ opacity:1; border-color:var(--blood);}
+  .nav-cta{
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    border:1px solid var(--bone); padding:9px 18px; border-radius:100px;
+    transition:all .2s;
+  }
+  .nav-cta:hover{ background:var(--bone); color:var(--ink); }
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .nav-logo img{ width:120px; height:55px; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    position:relative;
+    padding:120px 6vw 60px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,59,31,0.10), transparent 60%),
+      var(--ink);
+  }
+  #logo-hero{
+    width:min(82vw,520px);
+    height:auto;
+    margin-bottom:24px;
+    filter:grayscale(1) contrast(1.2);
+    mix-blend-mode:screen;
+  }
+  .hero h1{
+    font-size:clamp(48px, 11vw, 148px);
+    color:var(--bone);
+  }
+  .hero h1 span{ color:var(--blood); }
+  .hero p{
+    max-width:520px; margin:22px auto 0; font-size:16px; opacity:0.7; line-height:1.6;
+  }
+  .hero-ctas{ display:flex; gap:16px; margin-top:34px; flex-wrap:wrap; justify-content:center;}
+  .btn-solid{
+    background:var(--blood); color:var(--ink); font-weight:700;
+    padding:14px 30px; border-radius:100px; font-size:14px; letter-spacing:0.03em;
+    transition:transform .15s;
+  }
+  .btn-solid:hover{ transform:scale(1.04); }
+  .btn-ghost{
+    border:1px solid rgba(244,242,236,0.4); padding:14px 30px; border-radius:100px;
+    font-size:14px; letter-spacing:0.03em; transition:all .15s;
+  }
+  .btn-ghost:hover{ border-color:var(--bone); background:rgba(244,242,236,0.06); }
+  .scroll-hint{
+    position:absolute; bottom:28px; font-size:11px; letter-spacing:0.25em; opacity:0.4;
+    text-transform:uppercase;
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-wrap{
+    border-top:1px solid rgba(244,242,236,0.15);
+    border-bottom:1px solid rgba(244,242,236,0.15);
+    overflow:hidden; white-space:nowrap; background:var(--ink);
+    padding:14px 0;
+  }
+  .marquee{
+    display:inline-block; padding-left:100%;
+    animation:scroll 28s linear infinite;
+    font-family:'Anton'; font-size:20px; letter-spacing:0.03em;
+  }
+  .marquee span{ margin:0 26px; opacity:0.85; }
+  .marquee span.accent{ color:var(--blood); }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-100%);} }
+
+  /* ---------- COLLECTIONS INTRO ---------- */
+  .section-label{
+    text-align:center; padding:70px 6vw 10px;
+  }
+  .section-label .eyebrow{
+    font-family:'Space Mono'; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:var(--blood);
+  }
+  .section-label h2{ font-size:clamp(30px,5vw,56px); margin-top:10px;}
+
+  /* ---------- COLLECTION PANELS ---------- */
+  .collection{
+    position:relative;
+    padding:70px 6vw;
+    display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;
+    overflow:hidden;
+  }
+  .collection.reverse{ direction:rtl; }
+  .collection.reverse > *{ direction:ltr; }
+  @media (max-width:860px){ .collection{ grid-template-columns:1fr; padding:50px 6vw;} }
+
+  .coll-visual{
+    aspect-ratio:4/3; border-radius:18px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .coll-visual img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:saturate(1.05) contrast(1.03);
+  }
+  .coll-tag{
+    display:inline-block; font-family:'Space Mono'; font-size:11px; letter-spacing:0.2em;
+    text-transform:uppercase; padding:6px 14px; border-radius:100px; margin-bottom:16px;
+  }
+  .coll-title{ font-size:clamp(34px,4.4vw,58px); margin-bottom:14px; }
+  .coll-desc{ font-size:15px; line-height:1.7; opacity:0.75; max-width:440px; margin-bottom:26px;}
+  .coll-link{ font-size:13px; letter-spacing:0.1em; text-transform:uppercase; border-bottom:2px solid; padding-bottom:4px; }
+
+  /* wood */
+  #wood .coll-visual{ background:linear-gradient(135deg, var(--wood), var(--wood-dark)); }
+  #wood .coll-tag{ background:rgba(201,123,61,0.18); color:var(--wood); }
+  #wood .coll-link{ border-color:var(--wood); color:var(--wood); }
+
+  /* bakery */
+  #bakery{ background:rgba(246,193,91,0.03); }
+  #bakery .coll-visual{ background:linear-gradient(135deg, var(--bake), var(--bake-dark)); }
+  #bakery .coll-tag{ background:rgba(246,193,91,0.18); color:var(--bake); }
+  #bakery .coll-link{ border-color:var(--bake); color:var(--bake); }
+
+  /* tech */
+  #tech .coll-visual{ background:linear-gradient(135deg, var(--tech-dark), var(--ink)); border:1px solid rgba(57,255,156,0.3);}
+  #tech .coll-tag{ background:rgba(57,255,156,0.14); color:var(--tech); }
+  #tech .coll-link{ border-color:var(--tech); color:var(--tech); }
+  .tech-grid{
+    position:absolute; inset:0; opacity:0.5;
+    background-image:linear-gradient(rgba(57,255,156,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,156,0.15) 1px, transparent 1px);
+    background-size:24px 24px;
+  }
+
+  /* female collection */
+  #female{ background:rgba(242,184,198,0.03); }
+  #female .coll-visual{ background:linear-gradient(135deg, var(--rose), var(--rose-dark)); }
+  #female .coll-tag{ background:rgba(242,184,198,0.18); color:var(--rose); }
+  #female .coll-link{ border-color:var(--rose); color:var(--rose); }
+
+  .coll-visual .glyph{ font-size:min(20vw,140px); opacity:0.85; filter:drop-shadow(0 6px 20px rgba(0,0,0,0.4)); }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:flex; justify-content:center; gap:60px; flex-wrap:wrap;
+    padding:70px 6vw; border-top:1px solid rgba(244,242,236,0.12); border-bottom:1px solid rgba(244,242,236,0.12);
+    text-align:center;
+  }
+  .stat h3{ font-size:clamp(32px,5vw,54px); color:var(--blood); }
+  .stat p{ font-size:12px; letter-spacing:0.15em; text-transform:uppercase; opacity:0.6; margin-top:6px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    padding:100px 6vw 60px; text-align:center; position:relative;
+  }
+  .contact .eyebrow{ font-family:'Space Mono'; font-size:12px; letter-spacing:0.3em; color:var(--blood); text-transform:uppercase; }
+  .contact h2{ font-size:clamp(34px,7vw,90px); margin:14px 0 30px; }
+  .contact-grid{
+    display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:20px;
+  }
+  .contact-card{
+    border:1px solid rgba(244,242,236,0.15); border-radius:16px; padding:26px 30px;
+    min-width:220px; text-align:left; transition:border-color .2s, transform .2s;
+  }
+  .contact-card:hover{ border-color:var(--blood); transform:translateY(-4px); }
+  .contact-card .label{ font-family:'Space Mono'; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; opacity:0.5; }
+  .contact-card .value{ font-family:'Anton'; font-size:20px; margin-top:8px; }
+
+  footer{
+    text-align:center; padding:34px 6vw; opacity:0.5; font-size:12px; letter-spacing:0.05em;
+    border-top:1px solid rgba(244,242,236,0.1);
+  }
+  footer .footer-logo{
+    display:block;
+    width:150px;
+    height:68px;
+    object-fit:contain;
+    margin:0 auto 10px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="picture.jpeg" alt="Fearless Me logo">
+  </div>
+  <div class="nav-links">
+    <a href="#wood">Wood Art</a>
+    <a href="#bakery">Bakery</a>
+    <a href="#tech">Tech</a>
+    <a href="#female">Women's</a>
+  </div>
+  <a class="nav-cta" href="https://wa.me/255711640166?text=Hello%20Fearless%20Me%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank">WhatsApp Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img id="logo-hero" src="picture.jpeg" alt="Fearless Me logo">
+  <p>One brand, four crafts. Wood art that outlives trends, bakes worth queuing for, tech that keeps up, and a women's collection that doesn't blink. Based in Dar es Salaam — made for anyone bold enough to want more.</p>
+  <div class="hero-ctas">
+    <a class="btn-solid" href="#wood">See the Collections</a>
+    <a class="btn-ghost" href="#contact">Get in Touch</a>
+  </div>
+  <div class="scroll-hint mono">Scroll — keep looking</div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>WOOD ART</span><span class="accent">✦</span>
+    <span>BAKERY</span><span class="accent">✦</span>
+    <span>TECH</span><span class="accent">✦</span>
+    <span>WOMEN'S COLLECTION</span><span class="accent">✦</span>
+    <span>WOOD ART</span><span class="accent">✦</span>
+    <span>BAKERY</span><span class="accent">✦</span>
+    <span>TECH</span><span class="accent">✦</span>
+    <span>WOMEN'S COLLECTION</span><span class="accent">✦</span>
+  </div>
+</div>
+
+<div class="section-label">
+  <div class="eyebrow mono">Four crafts, one eye for detail</div>
+  <h2>The Collections</h2>
+</div>
+
+<!-- WOOD -->
+<section class="collection" id="wood">
+  <div class="coll-visual"><img src="picture2.jpeg" alt="Fearless Me wood art sample"></div>
+  <div>
+    <span class="coll-tag">01 — Picha za Mbao</span>
+    <h3 class="coll-title">Wood Art</h3>
+    <p class="coll-desc">Photos and designs carved and printed onto solid wood — grain-deep, built to hang for decades, not seasons. Custom sizes, custom stories, made to order.</p>
+    <a class="coll-link" href="https://wa.me/255711640166?text=Hello%20Fearless%20Me%2C%20I%27m%20interested%20in%20wood%20art." target="_blank">Order on WhatsApp →</a>
+  </div>
+</section>
+
+<!-- BAKERY -->
+<section class="collection reverse" id="bakery">
+  <div class="coll-visual"><img src="picture4.jpeg" alt="Fearless Me bakery cake"></div>
+  <div>
+    <span class="coll-tag">02 — Bakery</span>
+    <h3 class="coll-title">Bakery</h3>
+    <p class="coll-desc">Fresh-baked, made the day you order it. Cakes, pastries and everyday bread for people who don't do average. Ask about custom cakes for events.</p>
+    <a class="coll-link" href="https://wa.me/255711640166?text=Hello%20Fearless%20Me%2C%20I%27m%20interested%20in%20a%20bakery%20order." target="_blank">Order on WhatsApp →</a>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="collection" id="tech">
+  <div class="coll-visual">
+    <div class="tech-grid"></div>
+    <img src="picture3.jpeg" alt="Fearless Me tech service camera">
+  </div>
+  <div>
+    <span class="coll-tag">03 — Tech</span>
+    <h3 class="coll-title">Tech</h3>
+    <p class="coll-desc">Gadgets, accessories and everyday tech, sourced and sold straight — no fine print, no run-around. If it's worth having, it's in stock or on the way.</p>
+    <a class="coll-link" href="https://wa.me/255711640166?text=Hello%20Fearless%20Me%2C%20I%27m%20interested%20in%20your%20tech%20services." target="_blank">Order on WhatsApp →</a>
+  </div>
+</section>
+
+<!-- FEMALE -->
+<section class="collection reverse" id="female">
+  <div class="coll-visual"><img src="picture5.jpeg" alt="Fearless Me women's collection"></div>
+  <div>
+    <span class="coll-tag">04 — Female Collection</span>
+    <h3 class="coll-title">Women's<br>Collection</h3>
+    <p class="coll-desc">Clothing and accessories picked for women who move first and ask questions later. New drops, restocked favorites, sized for real bodies.</p>
+    <a class="coll-link" href="https://wa.me/255711640166?text=Hello%20Fearless%20Me%2C%20I%27m%20interested%20in%20the%20women%27s%20collection." target="_blank">Order on WhatsApp →</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><h3>4</h3><p>Collections</p></div>
+  <div class="stat"><h3>100%</h3><p>Made / Sourced to order</p></div>
+  <div class="stat"><h3>2026</h3><p>Since</p></div>
+  <div class="stat"><h3>DSM</h3><p>Based in Dar es Salaam</p></div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="eyebrow mono">Don't blink</div>
+  <h2>Talk to us</h2>
+  <p style="opacity:0.7; max-width:480px; margin:0 auto 10px;">Wood art, bakery orders, tech, or the women's collection — one message gets you all four.</p>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:fearlessme147@gmail.com">
+      <div class="label">Email</div>
+      <div class="value" style="font-size:15px; font-family:'DM Sans'; font-weight:700;">fearlessme147@gmail.com</div>
+    </a>
+    <a class="contact-card" href="https://wa.me/255711640166?text=Hello%20Fearless%20Me%2C%20I%27d%20like%20to%20chat%20on%20WhatsApp." target="_blank">
+      <div class="label">Call / WhatsApp</div>
+      <div class="value">0711 640 166</div>
+    </a>
+    <a class="contact-card" href="tel:+255684729201">
+      <div class="label">Call</div>
+      <div class="value">0684 729 201</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <img class="footer-logo" src="picture.jpeg" alt="Fearless Me logo">
+  <div class="mono">FEARLESS ME — Dar es Salaam, Tanzania</div>
+</footer>
+
+<script>
+  // Eyes track the cursor — the site is always watching.
+  const eyeGroups = [
+    { g: document.querySelector('#eye-l'), cx: 77, cy: 65 },
+    { g: document.querySelector('#eye-r'), cx: 222, cy: 65 }
+  ];
+  const heroSvg = document.getElementById('eyes-hero');
+
+  function moveEyes(clientX, clientY){
+    const rect = heroSvg.getBoundingClientRect();
+    if(rect.width === 0) return;
+    eyeGroups.forEach(({g, cx, cy})=>{
+      const pupil = g.querySelector('.pupil');
+      // map viewBox point to screen point
+      const scaleX = rect.width / 300;
+      const scaleY = rect.height / 130;
+      const originX = rect.left + cx * scaleX;
+      const originY = rect.top + cy * scaleY;
+      let dx = clientX - originX;
+      let dy = clientY - originY;
+      const dist = Math.min(Math.hypot(dx, dy) / 40, 1);
+      const angle = Math.atan2(dy, dx);
+      const offX = Math.cos(angle) * dist * 8;
+      const offY = Math.sin(angle) * dist * 8;
+      pupil.setAttribute('cx', cx + offX);
+      pupil.setAttribute('cy', cy + offY);
+    });
+  }
+
+  window.addEventListener('mousemove', (e)=> moveEyes(e.clientX, e.clientY));
+  window.addEventListener('touchmove', (e)=>{
+    if(e.touches[0]) moveEyes(e.touches[0].clientX, e.touches[0].clientY);
+  });
+</script>
+
+</body>
+</html>
